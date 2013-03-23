@@ -8,6 +8,5 @@ This is a simple Entity Component System for [LÖVE](http://www.love2d.org/). Th
 * [[Debugger]]
 
 ### Tutorials
-* [[Creating Entities and Components]]
-* [[Creating a System]]
+* [[Hello World]]
 * [[Using the Debugger]]
