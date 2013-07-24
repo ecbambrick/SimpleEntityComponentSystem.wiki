@@ -1,12 +1,18 @@
-This is a simple Entity Component System for [LÖVE](http://www.love2d.org/). This wiki is still incomplete and may be missing information. Also, the system itself is still in its early stages and is subject to change.
+### Introduction
+This is a simple framework for developing games based on entities, components and systems. The concept behind this framework is to seperate data (entities, components) from logic (systems). All game objects are simple tables of data that are passed through systems which apply logic and modify the objects.
 
-### Topics
+* [[What is an Entity Component System?|What]]
+* [[Why Use an Entity Component System?|Why]]
+
+### Framework Interface
 * [[Components]]
 * [[Entities]]
-* [[Entity Factories]]
+* [[Entity Types]]
 * [[Systems]]
-* [[Debugger]]
 
 ### Tutorials
 * [[Hello World]]
-* [[Using the Debugger]]
+* [[Controlling an Object]]
+
+### Disclaimer
+This project is still in development and may be subject to change. The framework only provides a means of managing objects, data, and systems; it does not provide any functionality for rendering, sound, file system access, etc. This wiki uses [LOVE](http://www.love2d.org/) for such functionality.
