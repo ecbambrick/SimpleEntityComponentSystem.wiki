@@ -1,44 +1,37 @@
 ### main.lua
+_note: note: the following example uses [LÖVE](http://www.love2d.org/)._
+
 ```lua
 function love.load()
-
     -- initialize Secs and individual systems
-    -- note: the order in which systems are imported matters.
-    Secs = require "secs"
-           require "renderSystem"
+    secs = require "secs"
+           require "systems.draw"
     
-    -- create components with default values
-    Secs:newComponent("spatial",    { x = 0, y = 0, width = 8, height = 8 })
-    Secs:newComponent("text",       { text = "" })
+    -- create components with some default values
+    secs.component("position", { x = 0, y = 0 })
+    secs.component("text",     { text = "" })
    
     -- initialize an entity
-    local player = Secs:newEntity({
-        {"spatial",     { x = 100, y = 100 }},
-        {"text",        { text = "Hello World" }},
-    })
+    secs.entity(
+        {"position", { x = 100, y = 100 }},
+        {"text",     { text = "Hello World" }}
+    )
 end
 
 function love.update(dt)
-    Secs:update(dt)
+    secs.update(dt)
 end
 
 function love.draw()
-    Secs:draw()
+    secs.draw()
 end
-
 ```
 
-### renderSystem.lua
+### systems\draw.lua
 ```lua
-local system = Secs:newRenderSystem()
-
--- Register all entities with "spatial" and "text" components as "textEntities"
-system:registerEntityType("textEntities", {"spatial", "text"})
-
-function system:update()
-    -- Print text from text entities
-    for i,e in pairs(self.entities.textEntities) do
-        love.graphics.print(e.text.text, e.spatial.x, e.spatial.y)
+secs.rendersystem("draw", 1, function()
+    for i,entity in ipairs(secs.query("textEntities")) do
+        love.graphics.print(entity.text.text, entity.pos.x, entity.pos.y)
     end	
-end
+end)
 ```
