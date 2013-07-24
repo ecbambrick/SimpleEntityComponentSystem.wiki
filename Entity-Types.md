@@ -5,7 +5,7 @@ For example, if you need to determine collisions, you can create an entity type 
 
 ### Functions
 
-nil **secs.type**(`name`, `componentName...`)
+nil **secs.type**(`name`, `componentName...`)  
 _Creates a new type which requires each of the supplied component names._
 
 entityList **secs.query**(`component...`)  
