@@ -23,13 +23,13 @@ _note: the following examples use [LÖVE](http://www.love2d.org/)._
 ```lua
 secs.updatesystem("input", 100, function(dt)
     -- player input
-    for i,e in ipairs(secs.query("moveable")) do
+    for e in ipairs(secs.query("moveable")) do
         e.dir.x = 0
         e.dir.y = 0
         if love.keyboard.isDown("down")  then e.dir.y =  1 end
         if love.keyboard.isDown("left")  then e.dir.x = -1 end
         if love.keyboard.isDown("right") then e.dir.x =  1 end
-        if love.keyboard.isDown("up")     then e.dir.y = -1 end
+        if love.keyboard.isDown("up")    then e.dir.y = -1 end
     end
     -- system input
     if love.keyboard.isDown("lalt") and love.keyboard.isDown("f4") then
@@ -43,12 +43,12 @@ secs.rendersystem("draw", 100, function()
     love.graphics.push()
     love.graphics.scale(WINDOW_SCALE)
     -- draw rectangles
-    for i,entity in ipairs(secs.query("drawableRectangles")) do
-        love.graphics.rectangle("fill", entity.pos.x, entity.pos.y, entity.rect.width, entity.rect.height)
+    for e in ipairs(secs.query("drawableRectangles")) do
+        love.graphics.rectangle("fill", e.pos.x, e.pos.y, e.rect.width, e.rect.height)
     end
     -- draw sprites
-    for i,entity in ipairs(secs.query("drawableSprites")) do
-        love.graphics.draw(entity.sprite.image, entity.pos.x, entity.pos.y)
+    for e in ipairs(secs.query("drawableSprites")) do
+        love.graphics.draw(e.sprite.image, e.pos.x, e.pos.y)
     end
 end)
 ```
