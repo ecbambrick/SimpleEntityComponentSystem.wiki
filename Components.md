@@ -13,8 +13,8 @@ _Create a new component._
 nil **secs.attach**(`entity`, `componentName`, `values`)  
 _Attach a component to an entity along with any custom data for the entity._
 
-component **secs.detach**(`entity`, `componentName`)  
-_Remove a component from an entity and returns a reference to it._
+componentList **secs.detach**(`entity`, `componentName...`)  
+_Remove each component from an entity and returns a list of references._
 
 ### Examples
 ```lua
