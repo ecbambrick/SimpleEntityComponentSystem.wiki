@@ -5,6 +5,7 @@ _note: note: the following example uses [LÖVE](http://www.love2d.org/)._
 function love.load()
     -- initialize Secs and individual systems
     secs = require "secs"
+	   require "systems.draw"
     
     -- define components with some default values
     secs.component("position", { x = 0, y = 0 })
