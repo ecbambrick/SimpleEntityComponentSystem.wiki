@@ -5,12 +5,14 @@ _note: note: the following example uses [LÖVE](http://www.love2d.org/)._
 function love.load()
     -- initialize Secs and individual systems
     secs = require "secs"
-           require "systems.draw"
     
-    -- create components with some default values
+    -- define components with some default values
     secs.component("position", { x = 0, y = 0 })
     secs.component("text",     { text = "" })
    
+    -- define an entity type
+    secs.type("textEntities", "position", "text")
+
     -- initialize an entity
     secs.entity(
         {"position", { x = 100, y = 100 }},
@@ -30,8 +32,8 @@ end
 ### systems\draw.lua
 ```lua
 secs.rendersystem("draw", 1, function()
-    for i,entity in ipairs(secs.query("textEntities")) do
-        love.graphics.print(entity.text.text, entity.pos.x, entity.pos.y)
+    for e in pairs(secs.query("textEntities")) do
+        love.graphics.print(e.text.text, e.position.x, e.position.y)
     end	
 end)
 ```
