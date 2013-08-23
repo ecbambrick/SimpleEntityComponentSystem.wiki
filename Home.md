@@ -14,5 +14,8 @@ This is a simple framework for developing games based on entities, components an
 * [[Hello World]]
 * [[Controlling an Object]]
 
+### Changelog
+* [[Interface Modifications]]
+
 ### Disclaimer
 This project is still in development and may be subject to change. The framework only provides a means of managing objects, data, and systems; it does not provide any functionality for rendering, sound, file system access, etc. This wiki uses [LÖVE](http://www.love2d.org/) for such functionality.
