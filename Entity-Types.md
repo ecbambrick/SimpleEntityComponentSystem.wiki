@@ -19,7 +19,7 @@ secs.type("collidable", "position", "hitbox")
 
 -- get the list of all entities that have a position and hitbox; iterate through them
 collidableObjects = secs.query("collidable")
-for i,entity in ipairs(collidableObjects) do
+for entity in ipairs(collidableObjects) do
     -- game logic
 end
 ```
