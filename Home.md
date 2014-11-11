@@ -1,4 +1,5 @@
-***
+> Note: This wiki is for version [1.0.0-alpha](https://github.com/ecbambrick/SimpleEntityComponentSystem/releases/tag/1.0.0-alpha)
+
 This is a simple framework for developing games based on entities, components and systems. The concept behind this framework is to seperate data (entities, components) from logic (systems). All game objects are simple tables of data that are passed through systems which apply logic and modify the objects.
 
 * [[What is an Entity Component System?|What]]
